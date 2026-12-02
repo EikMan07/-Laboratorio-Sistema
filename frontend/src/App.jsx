@@ -2,6 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { apiRequest } from './api/client.js';
 import { useAuth } from './context/AuthContext.jsx';
 
+function formatErrorMessage(err) {
+  const baseMessage = err?.message || 'No fue posible completar la solicitud.';
+  if (Array.isArray(err?.details) && err.details.length > 0) {
+    const detailsText = err.details
+      .map((d) => (typeof d === 'string' ? d : d?.message || d?.mensaje))
+      .filter(Boolean)
+      .map((msg) => msg.replace(/\.+$/, ''))
+      .join('. ');
+    if (detailsText) {
+      const normalizedBase = baseMessage.replace(/\.+$/, '');
+      return `${normalizedBase}. ${detailsText}.`;
+    }
+  }
+  return baseMessage;
+}
+
 export default function App() {
   const {
     user,
@@ -98,7 +114,7 @@ export default function App() {
       await login({ email, password });
       setPassword('');
     } catch (err) {
-      showMessage('error', err.message);
+      showMessage('error', formatErrorMessage(err));
     }
   }
 
@@ -110,7 +126,7 @@ export default function App() {
       await register({ email, name, phone, password });
       setPassword('');
     } catch (err) {
-      showMessage('error', err.message);
+      showMessage('error', formatErrorMessage(err));
     }
   }
 
@@ -123,7 +139,7 @@ export default function App() {
       });
       showMessage('success', data.message);
     } catch (err) {
-      showMessage('error', err.message);
+      showMessage('error', formatErrorMessage(err));
     }
   }
 
@@ -139,7 +155,7 @@ export default function App() {
       setResetToken('');
       setNewPassword('');
     } catch (err) {
-      showMessage('error', err.message);
+      showMessage('error', formatErrorMessage(err));
     }
   }
 
@@ -179,7 +195,7 @@ export default function App() {
       loadNotes();
     } catch (err) {
       if (err.code !== 'TOKEN_EXPIRADO') {
-        showMessage('error', err.message);
+        showMessage('error', formatErrorMessage(err));
       }
     }
   }
@@ -221,7 +237,7 @@ export default function App() {
       showMessage('success', 'Dato sensible actualizado.');
     } catch (err) {
       if (err.code !== 'TOKEN_EXPIRADO') {
-        showMessage('error', err.message);
+        showMessage('error', formatErrorMessage(err));
       }
     }
   }
@@ -238,7 +254,7 @@ export default function App() {
       showMessage('success', data.message);
     } catch (err) {
       if (err.code !== 'TOKEN_EXPIRADO') {
-        showMessage('error', err.message);
+        showMessage('error', formatErrorMessage(err));
       }
     }
   }
@@ -253,7 +269,7 @@ export default function App() {
       loadAdminData();
     } catch (err) {
       if (err.code !== 'TOKEN_EXPIRADO') {
-        showMessage('error', err.message);
+        showMessage('error', formatErrorMessage(err));
       }
     }
   }

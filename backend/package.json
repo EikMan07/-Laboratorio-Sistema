@@ -9,7 +9,8 @@
     "dev": "node --watch src/index.js",
     "test": "node --test test/security.test.js",
     "db:migrate": "sequelize-cli db:migrate",
-    "db:migrate:undo": "sequelize-cli db:migrate:undo"
+    "db:migrate:undo": "sequelize-cli db:migrate:undo",
+    "secrets:generate": "node -e \"const c=require('crypto'); console.log('DATA_ENCRYPTION_KEY=' + c.randomBytes(32).toString('base64')); console.log('JWT_SECRET=' + c.randomBytes(32).toString('hex')); console.log('HMAC_SECRET=' + c.randomBytes(32).toString('hex'));\""
   },
   "dependencies": {
     "argon2": "^0.41.1",
