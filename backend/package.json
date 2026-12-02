@@ -13,7 +13,7 @@
     "secrets:generate": "node -e \"const c=require('crypto'); console.log('DATA_ENCRYPTION_KEY=' + c.randomBytes(32).toString('base64')); console.log('JWT_SECRET=' + c.randomBytes(32).toString('hex')); console.log('HMAC_SECRET=' + c.randomBytes(32).toString('hex'));\""
   },
   "dependencies": {
-    "argon2": "^0.41.1",
+    "argon2": "^0.45.2",
     "compression": "^1.7.5",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
